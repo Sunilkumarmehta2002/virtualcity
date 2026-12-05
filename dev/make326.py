@@ -1,17 +1,41 @@
-import re, sys
+#!/usr/bin/env python3
+"""Build 326 generator: layered conifer + round far-hill trees for VirtualCity.
 
-src = open('/home/sandbox/vc/work/base324.html', encoding='utf-8').read()
+Reads the build 324 page, swaps the far-hill instanced blob spheres for
+layered conifers (3 stacked cones) + round-canopy trees with trunks, and
+writes the result as build 326.
 
-start_marker = "{const cnt=2200,ig=new e.SphereGeometry(1,7,5)"
-end_marker = "I2.name='Far hill trees';n.add(I2);}"
+Usage:
+    python3 make326.py [base.html] [out.html]
 
-si = src.find(start_marker)
-ei = src.find(end_marker)
-if si < 0 or ei < 0:
-    sys.exit('markers not found: %d %d' % (si, ei))
-ei += len(end_marker)
+Defaults (all repo-relative, safe after a workspace reset):
+  base: dev/build/base-324.html if present, otherwise fetched from the pinned
+        build 324 revision (commit 2c9655d, "Add far hill forest and natural
+        near trees") via raw.githubusercontent.com.
+  out:  dev/build/b326.html
 
-new_block = r"""{const cnt=2200;let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+dev/build/ is gitignored on purpose: outputs are transient and can always be
+regenerated with this script.
+"""
+import os
+import sys
+import urllib.request
+
+# Exact build 324 base: 2-index.html as committed in 2c9655d (Dec 3 2026).
+PINNED_BASE_URL = (
+    'https://raw.githubusercontent.com/Sunilkumarmehta2002/virtualcity/'
+    '2c9655db5d18e2d33437b052dc7e074ad8bc57a3/2-index.html'
+)
+
+DEV_DIR = os.path.dirname(os.path.abspath(__file__))
+BUILD_DIR = os.path.join(DEV_DIR, 'build')
+DEFAULT_BASE = os.path.join(BUILD_DIR, 'base-324.html')
+DEFAULT_OUT = os.path.join(BUILD_DIR, 'b326.html')
+
+START_MARKER = "{const cnt=2200,ig=new e.SphereGeometry(1,7,5)"
+END_MARKER = "I2.name='Far hill trees';n.add(I2);}"
+
+NEW_BLOCK = r"""{const cnt=2200;let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const spots=[];for(let tries=0;tries<20000&&spots.length<cnt;tries++){const vi=Math.floor(rnd()*(b.length/3))*3,X=b[vi],Y=b[vi+1],Z=b[vi+2],r0=Math.hypot(X,Z);if(r0<62||r0>118||Y<1.2)continue;spots.push([X,Y,Z]);}
 const mg=parts=>{const pos=[],nor=[],idx=[];let off=0;const nm=new e.Matrix3(),v=new e.Vector3();for(const[g,m]of parts){const p=g.attributes.position,n0=g.attributes.normal,ix=g.index;nm.getNormalMatrix(m);for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);pos.push(v.x,v.y,v.z);v.fromBufferAttribute(n0,i).applyMatrix3(nm).normalize();nor.push(v.x,v.y,v.z);}if(ix)for(let i=0;i<ix.count;i++)idx.push(ix.getX(i)+off);else for(let i=0;i<p.count;i++)idx.push(i+off);off+=p.count;}const G=new e.BufferGeometry();G.setAttribute('position',new e.Float32BufferAttribute(pos,3));G.setAttribute('normal',new e.Float32BufferAttribute(nor,3));G.setIndex(idx);return G;};
 const MM=(x,y,z,sx,sy,sz)=>{const m=new e.Matrix4();m.makeScale(sx,sy,sz);m.setPosition(x,y,z);return m;};
@@ -31,6 +55,35 @@ iT.frustumCulled=false;iC.frustumCulled=false;iR.frustumCulled=false;
 iT.name='Far hill trunks';iC.name='Far hill conifers';iR.name='Far hill round trees';
 n.add(iT);n.add(iC);n.add(iR);}"""
 
-out = src[:si] + new_block + src[ei:]
-open('/home/sandbox/vc/work/b326.html', 'w', encoding='utf-8').write(out)
-print('old block bytes:', ei - si, 'new block bytes:', len(new_block), 'file bytes:', len(out))
+
+def main():
+    base_path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_BASE
+    out_path = sys.argv[2] if len(sys.argv) > 2 else DEFAULT_OUT
+
+    if os.path.exists(base_path):
+        src = open(base_path, encoding='utf-8').read()
+        base_origin = base_path
+    elif len(sys.argv) > 1:
+        sys.exit('base file not found: %s' % base_path)
+    else:
+        os.makedirs(BUILD_DIR, exist_ok=True)
+        print('base not cached; fetching pinned build 324 revision')
+        urllib.request.urlretrieve(PINNED_BASE_URL, DEFAULT_BASE)
+        src = open(DEFAULT_BASE, encoding='utf-8').read()
+        base_origin = PINNED_BASE_URL
+
+    si = src.find(START_MARKER)
+    ei = src.find(END_MARKER)
+    if si < 0 or ei < 0:
+        sys.exit('markers not found (%d, %d); base does not look like build 324' % (si, ei))
+    ei += len(END_MARKER)
+
+    out = src[:si] + NEW_BLOCK + src[ei:]
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    open(out_path, 'w', encoding='utf-8').write(out)
+    print('base:', base_origin)
+    print('wrote %s (%d bytes)' % (out_path, len(out.encode('utf-8'))))
+
+
+if __name__ == '__main__':
+    main()
