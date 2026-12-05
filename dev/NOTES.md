@@ -38,7 +38,12 @@ Work on a copy of 2-index.html (the full build), test it with the harness, then 
 ## Ideas queue
 better far tree shapes (layered conifer, round canopy), near ground detail and contact shadows, horizon haze, real-phone check from the user's screenshot, pedestrian-on-boulder fix.
 
-## Build 326 (tested, NOT published yet - publish blocked Dec 5)
+## What is live (updated Dec 5 ~21:40 IST)
+- Build 326 is LIVE: layered conifers + round canopy trees + trunks on far hills (was build 324 blob trees).
+- Published via the base64-parts route because upload-commit kept returning HTTP 400: dev/split_parts.py made 18 short-line base64 parts, committed at repo root as b326-1.txt .. b326-18.txt; index.html (tiny loader) fetches all 18, joins, atob + TextDecoder decodes, document.writes the page. Loader logic proven locally with dev/node_modules puppeteer before deploy; live verified after deploy (boot OK, zero page errors, 326 tree code present in live DOM, terrain screenshot matches tested shots).
+- Rollback: edit index.html back to the previous loader (fetch 2-index.html); 2-index.html (build 324) is untouched in the repo. For any future build N: python3 dev/split_parts.py build.html out b<N>; commit parts; point the loader at them (update N and the part count in index.html).
+
+## Build 326 details (published Dec 5)
 - Change: far hill blob spheres replaced by layered conifers (3 stacked cones) + round canopy trees (2 spheres), with thin trunks, mixed 60/40, in dev/make326.py (regenerates ~/vc/work/b326.html from the live 2-index.html).
 - Tested with harness: shots desktop+portrait (forest reads as real trees, clear win over blobs), bench median 266.7ms vs 299.9ms for 324 (software, noisy), walk OK, no page errors.
 - PUBLISH BLOCKED Dec 5: GitHub upload page upload-commit POST returned HTTP 400 five times (2MB and 34B test file alike, fresh tab too). New-file EDITOR commits still work fine. The Dec 3 upload worked, so retry the upload flow first.
