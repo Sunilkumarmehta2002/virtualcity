@@ -37,3 +37,11 @@ Work on a copy of 2-index.html (the full build), test it with the harness, then 
 
 ## Ideas queue
 better far tree shapes (layered conifer, round canopy), near ground detail and contact shadows, horizon haze, real-phone check from the user's screenshot, pedestrian-on-boulder fix.
+
+## Build 326 (tested, NOT published yet - publish blocked Dec 5)
+- Change: far hill blob spheres replaced by layered conifers (3 stacked cones) + round canopy trees (2 spheres), with thin trunks, mixed 60/40, in dev/make326.py (regenerates ~/vc/work/b326.html from the live 2-index.html).
+- Tested with harness: shots desktop+portrait (forest reads as real trees, clear win over blobs), bench median 266.7ms vs 299.9ms for 324 (software, noisy), walk OK, no page errors.
+- PUBLISH BLOCKED Dec 5: GitHub upload page upload-commit POST returned HTTP 400 five times (2MB and 34B test file alike, fresh tab too). New-file EDITOR commits still work fine. The Dec 3 upload worked, so retry the upload flow first.
+- Fallback if uploads keep failing: split the build into editor-safe parts. WARNING: the build has ONE 1.58MB minified line - the CodeMirror editor crashes the browser tab on it (tab went to about:blank). Parts must have short lines: base64 the build, wrap at 100 chars, split into <=200KB parts, and make the tiny loader fetch+join+atob+TextDecoder-decode. Untested; prefer upload.
+- Upload page adds an incrementing counter prefix to every staged file (1-, 2-, 3-...); check the staged name before committing. Loader must fetch the exact committed name.
+- Where things are: b326.html and base324.html in ~/vc/work (workspace box), parts in ~/vc/upload, screenshots in dev/out (not committed).
