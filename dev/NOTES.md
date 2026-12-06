@@ -51,3 +51,10 @@ better far tree shapes (layered conifer, round canopy), near ground detail and c
 - Upload page adds an incrementing counter prefix to every staged file (1-, 2-, 3-...); check the staged name before committing. Loader must fetch the exact committed name.
 - Where things are: b326.html and base324.html in ~/vc/work (workspace box), parts in ~/vc/upload, screenshots in dev/out (not committed).
 - Dec 5 evening: make326.py is now repo-relative with the base pinned to commit 2c9655d (fetched from raw.githubusercontent if dev/build/base-324.html is not cached). dev/build/ is gitignored (transient). Fresh-clone regeneration proven byte-identical to the tested build. Test summary: dev/shots/TEST-326.md. The two comparison PNGs are staged locally in dev/shots/ but could not be committed because the upload flow still 400s; commit them when uploads work again.
+
+## Build 327 (live Dec 6 2026, ~08:30 IST)
+- 326 plus: walking visitors keep 3.4 units from the river centre except at bridges (stops them clipping into bank boulders). Cause: old keep-out was 2.35, boulders sit 2.05 to 2.5 out.
+- Generator: dev/make327.py (reads dev/build/b326.html from make326.py, writes dev/build/b327.html).
+- Published via base64 parts b327-1..18.txt at repo root; loader index.html points at them. Rollback: change loader back to b326- parts.
+- Tested: harness shots/walk clean on desktop and portrait, live boot zero errors. Not verified: long run of visitors near boulders.
+- Still blocked: GitHub upload page HTTP 400 for the two comparison PNGs (dev/shots). Editor commits work.
