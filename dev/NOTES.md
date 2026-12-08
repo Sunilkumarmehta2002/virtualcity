@@ -58,3 +58,10 @@ better far tree shapes (layered conifer, round canopy), near ground detail and c
 - Published via base64 parts b327-1..18.txt at repo root; loader index.html points at them. Rollback: change loader back to b326- parts.
 - Tested: harness shots/walk clean on desktop and portrait, live boot zero errors. Not verified: long run of visitors near boulders.
 - Still blocked: GitHub upload page HTTP 400 for the two comparison PNGs (dev/shots). Editor commits work.
+
+## Builds 328 and 329 (live Dec 8 2026)
+- 328: meadow grass tufts (1000 x 5 blades) and 150 pebbles on the meadow ring r27.3..38.4, off the river (dev/make328.py). 
+- 329 (live): plus plaza-edge stone curb ring, 130 low blocks at r26.15, visual only (dev/make329.py).
+- Chain: make326 -> make327 -> make328 -> make329, outputs in dev/build/ (gitignored). Publish with split_parts.py then web-editor commits; rollback by pointing the loader back at b328-N.txt.
+- Tried and dropped (no visible before/after change): bank-boulder contact shadows, horizon haze ring.
+- Still blocked: GitHub upload page HTTP 400 for the two comparison PNGs.
