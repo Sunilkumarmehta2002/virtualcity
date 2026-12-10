@@ -72,3 +72,9 @@ better far tree shapes (layered conifer, round canopy), near ground detail and c
 - Rule: judge a visual stage from walking-level shots at the spot before publishing. Position the camera with __vc.walk {x,z,yaw,pitch} and look outward from r22.5 at several angles; the overview shot hid the 329 defect.
 - Loader edits must be built from origin (git show origin/main:index.html), because the local working copy lags behind web-editor commits.
 - Still blocked: GitHub upload page HTTP 400 for the comparison PNGs; editor commits work.
+
+## Rejected near-ground attempts (Dec 10)
+- Shrub band on the outer meadow edge (r 38.8..44): two passes, big saturated lobes then small muted ones. Both read as loose green mounds cluttering the lawn, not a natural edge. Not published.
+- Denser lawn (grass tufts 1000 -> 2600 over the same ring): the blades turned into a field of prominent spikes, busier than the sparse version. Not published.
+- Conclusion: instanced grass-blade cards are at their limit for this look. A real gain needs ground texture detail or a shader change, which is a bigger job than a build.
+- Comparison screenshots are reproducible: `node dev/harness.cjs shots <html> <label>` and `node dev/groundshots.cjs <html> <label> [radius] [day,dusk,night]`. GitHub's upload page still returns HTTP 400, so the old PNGs are not in the repo; regenerate instead of hunting for them.
