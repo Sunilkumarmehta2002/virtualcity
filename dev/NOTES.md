@@ -65,3 +65,10 @@ better far tree shapes (layered conifer, round canopy), near ground detail and c
 - Chain: make326 -> make327 -> make328 -> make329, outputs in dev/build/ (gitignored). Publish with split_parts.py then web-editor commits; rollback by pointing the loader back at b328-N.txt.
 - Tried and dropped (no visible before/after change): bank-boulder contact shadows, horizon haze ring.
 - Still blocked: GitHub upload page HTTP 400 for the two comparison PNGs.
+
+## Build 330 (live Dec 10 2026, 07:31 IST)
+- 328 plus a continuous low stone edging along the plaza boundary (r 26.2), paving colours, cut away where the river and bridges cross it (dev/make330.py).
+- Build 329 (spaced grey curb blocks) was published Dec 8 and rolled back Dec 10: at walking level the blocks read as loose boxes on the lawn and two floated on the river by the bridge. Its parts b329-*.txt stay in the repo, unused.
+- Rule: judge a visual stage from walking-level shots at the spot before publishing. Position the camera with __vc.walk {x,z,yaw,pitch} and look outward from r22.5 at several angles; the overview shot hid the 329 defect.
+- Loader edits must be built from origin (git show origin/main:index.html), because the local working copy lags behind web-editor commits.
+- Still blocked: GitHub upload page HTTP 400 for the comparison PNGs; editor commits work.
