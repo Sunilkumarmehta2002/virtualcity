@@ -1,0 +1,16 @@
+const p=require('puppeteer-core');
+(async()=>{const b=await p.launch({headless:true,executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
+const pg=await b.newPage();await pg.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
+const byHost={},byType={};let n=0;
+pg.on('response',r=>{try{const h=new URL(r.url()).host;const len=Number(r.headers()['content-length']||0);
+ if(len){byHost[h]=(byHost[h]||0)+len;const t=r.request().resourceType();byType[t]=(byType[t]||0)+len;n++;}}catch(e){}});
+await pg.goto('https://sunilkumarmehta2002.github.io/virtualcity/?t=w',{waitUntil:'load',timeout:90000});
+await pg.waitForSelector('#enterCity',{timeout:60000});await pg.click('#enterCity');
+await pg.waitForFunction(()=>window.__vc?.scene,{timeout:60000});
+await new Promise(r=>setTimeout(r,8000));
+const mb=x=>(x/1048576).toFixed(2)+'MB';
+const tot=Object.values(byHost).reduce((a,c)=>a+c,0);
+console.log('responses',n,'total',mb(tot));
+for(const [k,v] of Object.entries(byHost).sort((a,b)=>b[1]-a[1]).slice(0,10))console.log(' host',k,mb(v));
+for(const [k,v] of Object.entries(byType).sort((a,b)=>b[1]-a[1]).slice(0,8))console.log(' type',k,mb(v));
+await b.close()})();
