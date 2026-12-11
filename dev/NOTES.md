@@ -78,3 +78,12 @@ better far tree shapes (layered conifer, round canopy), near ground detail and c
 - Denser lawn (grass tufts 1000 -> 2600 over the same ring): the blades turned into a field of prominent spikes, busier than the sparse version. Not published.
 - Conclusion: instanced grass-blade cards are at their limit for this look. A real gain needs ground texture detail or a shader change, which is a bigger job than a build.
 - Comparison screenshots are reproducible: `node dev/harness.cjs shots <html> <label>` and `node dev/groundshots.cjs <html> <label> [radius] [day,dusk,night]`. GitHub's upload page still returns HTTP 400, so the old PNGs are not in the repo; regenerate instead of hunting for them.
+
+## Build 335 (live Dec 11 2026, 06:50 IST)
+- 330 with the plaza edge stones re-toned and re-seated: grey stone palette, slightly taller and narrower, lifted so each stone shows a front face and a shadow under it (dev/make335.py). Before, at close range, 330's stones read as pale green flat planks with no visible face.
+- Verified live: all 18 b335 parts serve 200, loader points at b335, live boot has zero page errors, the edging object is in the scene, walking-level screenshot checked.
+- Dropped: soft contact-shadow quads under each edge stone (dev/make333.py). No visible difference at 1m or at walking distance, same outcome as the earlier bank-boulder contact shadows.
+- Dropped: warm-brown palette variant (dev/make334.py). One stone read mauve/pink under the lawn lighting, patchier than the grey run.
+- Known limit, not fixed: the stones are still plain flat-topped boxes, untextured up close. A proper fix is chamfered, textured stone, which is a bigger job than a colour and size pass.
+- Comparing two builds: dev/compare.cjs <label> <srcA> <srcB> shoots both with identical camera, viewport, sky and settle time; src is 'live' or a local html path. Use it for any before/after pair. Do not mix sources across scripts: dev/livecheck.cjs does not force the sky, so a live shot taken through it comes out at the real clock's time of day and will not match a local shot.
+- Publishing lesson: after filling the editor, click the toolbar "Commit changes..." button, then read-page and click the LAST 'button "Commit changes"' ref, which is the dialog's submit. Using find for that final button clicks the toolbar one instead and nothing commits, with no error shown.
