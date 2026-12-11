@@ -1,9 +1,14 @@
 // Shoot two builds with identical camera, viewport, sky and settle time so the
 // only difference is the build. Usage: node compare.cjs <label> <live|file.html> <live|file.html>
 const p = require('puppeteer-core'), fs = require('fs'), path = require('path');
-const [label = 'cmp', srcA = 'live', srcB = 'live'] = process.argv.slice(2);
+const [label = 'cmp', srcA = 'live', srcB = 'live', vname = 'along'] = process.argv.slice(2);
 const OUT = path.join(__dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
-const view = { x: 26.2, z: 0, yaw: Math.atan2(0, -1), pitch: -0.42 };
+const views = {
+  along: { x: 26.2, z: 0, yaw: Math.atan2(0, -1), pitch: -0.42 },
+  plaza: { x: 22.5, z: 0, yaw: Math.atan2(-1, 0), pitch: -0.18 },
+  mid: { x: 16, z: 0, yaw: Math.atan2(-1, 0), pitch: -0.22 },
+};
+const view = views[vname] || views.along;
 (async () => {
   const b = await p.launch({ headless: true, executablePath: '/usr/bin/google-chrome',
     args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'] });
