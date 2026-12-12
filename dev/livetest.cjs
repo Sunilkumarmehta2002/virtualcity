@@ -18,9 +18,9 @@ const p = require('puppeteer-core'), path = require('path');
   const ms = Date.now() - t0;
   if (scene) {
     await pg.click('#walkBtn');
-    await pg.evaluate(() => Object.assign(__vc.walk, { x: 8, z: 6, yaw: -2.4, pitch: -0.25 }));
+    await pg.evaluate(() => Object.assign(__vc.walk, { x: -18, z: -6, yaw: 1.5708, pitch: -0.1 }));
     await new Promise(r => setTimeout(r, 1200));
-    await pg.screenshot({ path: '/home/sandbox/vc/repo/dev/out/live342.png' });
+    await pg.screenshot({ path: '/home/sandbox/vc/repo/dev/out/live343.png' });
   }
   console.log(JSON.stringify({ enter, scene, ms, errs: errs.slice(0, 6) }));
   await b.close();
