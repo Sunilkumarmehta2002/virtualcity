@@ -141,3 +141,19 @@ better far tree shapes (layered conifer, round canopy), near ground detail and c
   Then they serve. A first live boot test can also fail purely on machine load: the same page
   failed at 100s with loadavg 6.3 and booted in 41s on a retry. Check loadavg before concluding
   a build is broken.
+
+## Dec 12 — 343 dusk/night check, and the first throttled load numbers
+- 343 passes dusk and night at the pond camera (v343dusk.png, v343night.png): boulder grain holds,
+  lamps light, no artefacts from the new 1k textures.
+- dev/perf.cjs measures the live page under CDP throttling: mobile viewport 390x844, Fast 3G
+  (1.6 Mbps down, 750 kbps up, 150 ms latency), CPU rate from argv[3] (default 4).
+  Result on 343: enter button at 7.5 s, 44 requests, 2051 KB; scene never ready within 60 s after
+  tapping enter, with CPU rate 4 AND with rate 1. So the wall is the asset payload, not the CPU.
+  Caveat to keep attached to the number: this browser renders in software, so GPU-bound timings are
+  pessimistic; the network side is real.
+- Open trade-off flagged to parent, not acted on: the two 1k textures added in 342/343 are the
+  largest new payload; 512px versions would roughly halve their weight. That trades up-close
+  quality for load time, so it needs the user's word.
+- Housekeeping: stray chrome processes from timed-out puppeteer runs pile up and push loadavg past
+  15, which then makes every render time out. Kill them with `pkill -9 -f 'chrom[e]'` (the bracket
+  keeps the pattern from matching the shell's own command line), then check /proc/loadavg.
