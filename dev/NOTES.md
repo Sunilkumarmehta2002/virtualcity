@@ -231,3 +231,16 @@ yaw pi, pitch -0.42), forced day sky, fixed 8 s settle, 1000x640, and prints the
 Frames: out/grass-live-stylised-lawn.png (procedural lawn map 1024x1024, repeat 10x10) and
 out/grass-photo-grass-ground.png (Poly Haven leafy_grass 1024x1024, repeat 26x26, fetched 200). Zero page errors
 on both. Note if the photo grass ships: it is fetched from Poly Haven's CDN at runtime, so embed or self-host it.
+
+## Dec 12 (evening) — livecheck intermittency, and a browser-free way to verify the live build
+The hourly live check started failing about half the time with `waitForSelector('#enterCity')` timing out at 90 s
+and zero page errors, while a curl of the same URLs returned 200 in under 100 ms. That is the headless harness
+(cold chrome / swiftshader / a stalled part fetch), not the site. livecheck.cjs now retries the first boot, prints
+`HARNESS_FAIL <msg> pageerrors [...]` and exits 2 when the harness itself failed, and always closes chrome.
+
+Browser-free proof that the published build is intact and complete (use this before believing a harness failure):
+    cd dev && python3 split_parts.py build/b344.html build/p344 b344
+    for i in $(seq 1 20); do a=$(md5sum build/p344/b344-$i.txt|cut -d' ' -f1);
+      b=$(curl -s https://sunilkumarmehta2002.github.io/virtualcity/b344-$i.txt|md5sum|cut -d' ' -f1);
+      [ "$a" = "$b" ] || echo "PART $i DIFFERS"; done
+Dec 12 21:43: all 20 parts identical, index.html 200 with `var N=20`. The live build is correct.
