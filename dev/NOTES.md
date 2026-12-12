@@ -125,3 +125,19 @@ better far tree shapes (layered conifer, round canopy), near ground detail and c
   part files. Warm them with plain curl requests, then test; do not roll back on that alone.
 - Next: check whether the paving (b9bcaf 128px x96) and statue bases have the same small-map
   problem; b9bcaf is the biggest single group by mesh count.
+
+## Dec 12 — build 343 live: bank boulders at 128px too
+- Live is 343 (published Dec 12 ~10:35 IST). 343 = 342 with the boulder family (colour b9bcaf,
+  128px map, repeat 5,3: ~96 dodecahedron rocks plus the big rock face) swapped to the 1k Poly
+  Haven gray_rocks texture, tint kept. Generator dev/make343.py (same append-a-swap-script shape
+  as 342, only the pixel size, repeat and texture URL differ).
+- Tried dark_rock first: multiplied by the b9bcaf tint it turned the rocks nearly black and flat,
+  clearly worse. gray_rocks reads as real stone. Dropped dark_rock, kept gray_rocks.
+- dev/matwho.cjs lists the meshes using a given base colour with size and world centre; that is
+  how b9bcaf was identified as boulders along the pond (x -20..-28) plus one 38x13x33 rock face.
+- Verification: 18 parts md5-identical to the build, loader at b343, live boot zero errors,
+  live walking-level frame checked (dev/out/live343.png). Rollback: loader back to b342-.
+- Publish timing note: right after the loader commit the new parts 404 for 60-90s (Pages build).
+  Then they serve. A first live boot test can also fail purely on machine load: the same page
+  failed at 100s with loadavg 6.3 and booted in 41s on a retry. Check loadavg before concluding
+  a build is broken.
