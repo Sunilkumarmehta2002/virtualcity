@@ -233,14 +233,17 @@ out/grass-photo-grass-ground.png (Poly Haven leafy_grass 1024x1024, repeat 26x26
 on both. Note if the photo grass ships: it is fetched from Poly Haven's CDN at runtime, so embed or self-host it.
 
 ## Dec 12 (evening) — livecheck intermittency, and a browser-free way to verify the live build
-The hourly live check started failing about half the time with `waitForSelector('#enterCity')` timing out at 90 s
-and zero page errors, while a curl of the same URLs returned 200 in under 100 ms. That is the headless harness
-(cold chrome / swiftshader / a stalled part fetch), not the site. livecheck.cjs now retries the first boot, prints
-`HARNESS_FAIL <msg> pageerrors [...]` and exits 2 when the harness itself failed, and always closes chrome.
+The hourly live check intermittently timed out with no page errors and no differences in the deployed files.
+A browser trace showed all 20 parts loading and the Enter button present; the only HTTP error was the root favicon.
+In the phase-aware test, the first attempt clicked Enter but did not reach the city scene within 25 s. A fresh tab
+then entered, showed plaza edging and 1454 named objects, and reported zero page errors. The cause of the first
+stall is unconfirmed. The script now logs the failed phase, retries once in a fresh tab and exits nonzero when both
+attempts fail. `HARNESS_FAIL` means boot was not verified, not that the site is up or down.
 
 Browser-free proof that the published build is intact and complete (use this before believing a harness failure):
     cd dev && python3 split_parts.py build/b344.html build/p344 b344
     for i in $(seq 1 20); do a=$(md5sum build/p344/b344-$i.txt|cut -d' ' -f1);
       b=$(curl -s https://sunilkumarmehta2002.github.io/virtualcity/b344-$i.txt|md5sum|cut -d' ' -f1);
       [ "$a" = "$b" ] || echo "PART $i DIFFERS"; done
-Dec 12 21:43: all 20 parts identical, index.html 200 with `var N=20`. The live build is correct.
+Dec 12 21:43: all 20 parts identical, index.html 200 with `var N=20`. This checks deployment integrity only;
+use a browser test to check entry and walking.
