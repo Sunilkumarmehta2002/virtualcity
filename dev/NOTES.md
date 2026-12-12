@@ -87,3 +87,21 @@ better far tree shapes (layered conifer, round canopy), near ground detail and c
 - Known limit, not fixed: the stones are still plain flat-topped boxes, untextured up close. A proper fix is chamfered, textured stone, which is a bigger job than a colour and size pass.
 - Comparing two builds: dev/compare.cjs <label> <srcA> <srcB> shoots both with identical camera, viewport, sky and settle time; src is 'live' or a local html path. Use it for any before/after pair. Do not mix sources across scripts: dev/livecheck.cjs does not force the sky, so a live shot taken through it comes out at the real clock's time of day and will not match a local shot.
 - Publishing lesson: after filling the editor, click the toolbar "Commit changes..." button, then read-page and click the LAST 'button "Commit changes"' ref, which is the dialog's submit. Using find for that final button clicks the toolbar one instead and nothing commits, with no error shown.
+
+## Dec 12 — walking-level diagnostics (build 339 live, 340 dropped)
+- Diagnostic scripts (commit pending): gshot.cjs (one groundshots angle, optional red-tint of
+  circle|ring|terrain), tint.cjs, colorprobe.cjs (flat-colour all three layers), cap.cjs (reports
+  the floor texture's anisotropy and image size). groundshots.cjs now takes an optional 5th arg
+  `which` to tint one layer red for the same diagnosis.
+- Finding: the "large blank beige foreground" in s339/s340-day-0.9.png is NOT the ground. It is a
+  building wall right beside the camera at r22.5, angle 0.9. The plaza floor tinted red showed the
+  paving and joints rendering fine underneath.
+- Finding: at (8,6) the camera stands against a large pale smooth wall/column that fills half the
+  frame with no texture at all. Flat untextured building walls at walking level are the real
+  remaining weakness, not the floor.
+- make340.py = 339 with the floor texture at anisotropy 16 (map confirmed 16 at runtime, 1024x1024,
+  mipmapped). ab339 vs ab340 at the same camera are visually the same: no clear gain, so 340 is
+  NOT published. Kept as a tested-and-dropped script.
+- Next candidate: give the plaza buildings' large wall surfaces a subtle plaster/stone texture the
+  way the approach paths got one. Check that no protected item (statues, Ganesh geometry/alignment)
+  is touched.
