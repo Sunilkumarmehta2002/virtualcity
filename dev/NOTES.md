@@ -201,3 +201,33 @@ better far tree shapes (layered conifer, round canopy), near ground detail and c
 - Next step is a code read, not another patch: how the InstancedMesh tree materials and their
   instance colours interact with the map, and whether `alphaTest` + a late image swap is being
   culled. 344 stays live; nothing from this line was published.
+
+## Dec 12 — shell-weight chase closed (builds 345/346/346b/347 rejected)
+Read the startup path for the leaf/bark textures in build 344. Exact shape:
+`loader=new e.TextureLoader(), leaf=loader.load('data:image/png;base64,...'), bark=loader.load('data:image/jpeg;base64,...');`
+then `leaf.colorSpace=bark.colorSpace=SRGBColorSpace; bark.wrapS=bark.wrapT=RepeatWrapping; bark.repeat.set(.5,.2);`
+and immediately `const mats=[MeshStandardMaterial({map:bark,...}), MeshStandardMaterial({map:leaf,...,alphaTest:.5})]`.
+So both textures are consumed by exactly two materials built at parse time, and everything downstream
+(tree instancing) uses those two materials.
+
+What the deferred-swap builds actually showed:
+- `window.__deferredTex` is defined and callable; the swap does reach the material — the leaf material in the
+  broken build reports `col #ffffff, alphaTest .5, map true, 1024x1024, src data:image/png`.
+- Forcing `map.needsUpdate` on all 260 mapped materials does not repair it.
+- The InstancedMesh inventory is identical between working 344 and broken 347 (same 1326 trunks / 795 / 531
+  canopies, same material colours, `map:false` on the tree meshes in BOTH builds).
+=> The break is not "texture never uploaded". Moving the bake out of the page destabilises startup in a way
+   this diagnostic set did not isolate, so per the parent's second accepted outcome the leaf and bark stay
+   inline in the page. 344 stays live. No measurement was taken for any rejected build.
+Remaining embedded binary: ~22 KB `Me` material table + the 512 textures 344 depends on. Extracting ~22 KB is
+noise against a 2.19 MB page, so the shell-weight task is closed as not worth chasing further.
+Scripts added this round: treedebug.cjs, shimcheck.cjs, matcheck.cjs, forcecheck.cjs.
+
+## Dec 12 — grass decision frames sent
+Parent wants a fair swipe row for the 10 Dec grass question. Build 332 alone is not a fair partner for live 344
+(it predates 342/343/344), so `dev/make344g.py` builds a COMPARISON-ONLY 344 + the make332 photographed grass
+swap (build/b344g.html, never publish). `dev/grassshot.cjs` shoots a matched frame: same camera (x 26.2, z 0,
+yaw pi, pitch -0.42), forced day sky, fixed 8 s settle, 1000x640, and prints the meadow ring material state.
+Frames: out/grass-live-stylised-lawn.png (procedural lawn map 1024x1024, repeat 10x10) and
+out/grass-photo-grass-ground.png (Poly Haven leafy_grass 1024x1024, repeat 26x26, fetched 200). Zero page errors
+on both. Note if the photo grass ships: it is fetched from Poly Haven's CDN at runtime, so embed or self-host it.
