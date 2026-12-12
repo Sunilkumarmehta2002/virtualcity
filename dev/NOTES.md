@@ -105,3 +105,23 @@ better far tree shapes (layered conifer, round canopy), near ground detail and c
 - Next candidate: give the plaza buildings' large wall surfaces a subtle plaster/stone texture the
   way the approach paths got one. Check that no protected item (statues, Ganesh geometry/alignment)
   is touched.
+
+## Dec 12 — build 342 live: building surfaces were 128px textures, not untextured
+- Live is 342 (published Dec 12 ~09:36 IST). 342 = 339 with the plaza buildings' surface
+  textures replaced: they were 128x128 canvas images at repeat 2,2 (mush at a metre), now the
+  1k Poly Haven painted_plaster_wall (CC0) with each material's own tint kept. Generator
+  dev/make342.py, which appends a small script that swaps maps after boot; it targets
+  map.image.width === 128 && repeat === 2,2 only.
+- Why it took a detour: the walls are textured, so probe.cjs/wallprobe.cjs (which skip mapped
+  meshes) missed them. matsize.cjs is the tool that found it: it lists materials whose map is
+  small, with colour, repeat and mesh count. Inventory on 339: b9bcaf 128px x96 repeat 5,3;
+  ffffff 256px x78; f1dfba / e8c0a2 / c9d7d0 / eee5cf / d9c5df 128px x2-3 repeat 2,2 (the
+  buildings); a few 256px singles.
+- geoq.cjs finds a mesh by geometry type + radius and prints its material (that is how the
+  tower at (8,8) was identified: CylinderGeometry r2.45/2.5, colour #eee5cf, 128px map).
+- Verification: 18 parts md5-identical to the build, loader at b342, live boot zero errors,
+  live walking-level screenshot checked (dev/out/live342.png), dusk checked (w342dusk.png).
+- Lesson: the first live check after a publish can time out on the CDN cold cache for 18 new
+  part files. Warm them with plain curl requests, then test; do not roll back on that alone.
+- Next: check whether the paving (b9bcaf 128px x96) and statue bases have the same small-map
+  problem; b9bcaf is the biggest single group by mesh count.
