@@ -186,3 +186,18 @@ better far tree shapes (layered conifer, round canopy), near ground detail and c
 - Next: narrow version first - keep leaf inline, move bark + the small material table out (~400 KB
   off the shell), measure, ship if clean. Then attack leaf separately.
 - Lesson: 256 KB per-file cap on the editor write path; split larger assets.
+
+## Dec 12 — leaf/bark extraction: three variants tried, all rejected, root cause not yet found
+- Confirmed the assets are intact: tex/leaf.png is a 1024x1024 palette PNG WITH tRNS alpha,
+  byte-identical to what the page carried; tex/bark.jpg is a progressive JPEG. The parent's
+  "alpha lost in the base64 round trip" hypothesis is disproved.
+- Page code shows no canvas bake: `mats=[new MeshStandardMaterial({map:bark,color:0xcecebe,
+  roughness:1}), new MeshStandardMaterial({map:leaf,color:0xffffff,side:DoubleSide,alphaTest:.5})]`
+  built straight after `loader.load(dataURI)`. Trees are InstancedMesh with per-instance colours.
+- Tried: (a) swap t.image + needsUpdate after fetch (make345), (b) wait for the placeholder's own
+  onLoad before swapping (make346/346b, bark only), (c) also set t.source.data + source.needsUpdate
+  (make347). All three render identically wrong: canopies gone, trunks bright green. The green
+  trunk is a material showing tint with no map, so the textures never reach the material.
+- Next step is a code read, not another patch: how the InstancedMesh tree materials and their
+  instance colours interact with the map, and whether `alphaTest` + a late image swap is being
+  culled. 344 stays live; nothing from this line was published.
