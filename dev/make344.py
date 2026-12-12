@@ -15,6 +15,11 @@ s=open(a).read()
 pairs=[]
 for n,url in names.items():
     p=os.path.join(TEX, n+'_512.jpg')
+    if not os.path.exists(p):
+        # the repo carries the base64 text; decode it when the binary is not present
+        b64=os.path.join(TEX, n+'_512.jpg.b64')
+        raw=base64.b64decode(open(b64).read().strip())
+        open(p,'wb').write(raw)
     data='data:image/jpeg;base64,'+base64.b64encode(open(p,'rb').read()).decode()
     cnt=s.count(url)
     assert cnt>=1, (n, cnt)
