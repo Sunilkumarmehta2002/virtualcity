@@ -174,3 +174,15 @@ better far tree shapes (layered conifer, round canopy), near ground detail and c
 - Bundle composition of b344: 2.19 MB HTML, 1.13 MB gzipped; 853 KB of it is base64-embedded
   binary assets, the rest is three.js plus the city's generation code. That is the real pre-enter
   weight, and extracting the assets to separate files is the next real win if parent approves.
+
+## Dec 12 — build 345 (asset extraction) built and REJECTED: trees lose their canopies
+- 344 stays live. 345 = 344 with the two big embedded textures moved out: leaf PNG (182 KB) and
+  bark JPEG (298 KB), ~640 KB of the 853 KB embedded binary. Page shrank 2.19 MB -> 1.55 MB.
+  Assets committed as tex/leaf.png.b64 and tex/bark_a.b64 + tex/bark_b.b64 (bark had to be split:
+  the editor file write is capped at 256 KB).
+- Result: trees render as bright green skeletal branches, no leaf canopies, and it persists after
+  the textures arrive. Suspects: leaf alpha/format lost in the post-hoc image swap, and bark's
+  data URL was built with the wrong mime (png for a jpeg). Not shipped.
+- Next: narrow version first - keep leaf inline, move bark + the small material table out (~400 KB
+  off the shell), measure, ship if clean. Then attack leaf separately.
+- Lesson: 256 KB per-file cap on the editor write path; split larger assets.
