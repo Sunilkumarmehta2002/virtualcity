@@ -157,3 +157,20 @@ better far tree shapes (layered conifer, round canopy), near ground detail and c
 - Housekeeping: stray chrome processes from timed-out puppeteer runs pile up and push loadavg past
   15, which then makes every render time out. Kill them with `pkill -9 -f 'chrom[e]'` (the bracket
   keeps the pattern from matching the shell's own command line), then check /proc/loadavg.
+
+## Dec 12 — build 344 live: progressive textures (and an honest measurement)
+- Live is 344 (published Dec 12 ~12:38 IST). 344 = 343 with the three big textures (monastery
+  floor, plaster, rocks) inlined as 512px JPEGs and the 1k versions fetched on idle after the city
+  is enterable, skipped entirely on Save-Data or a 2g/3g effectiveType. dev/make344.py inlines from
+  ../tex/*_512.jpg (made with `convert -resize 512x512 -quality 82` from the 1k originals).
+- Measured on the same profile (390x844, Fast 3G, 4x CPU): 343 enter 7.5s / 44 req / 2051 KB;
+  344 enter 8.5s / 46 req / 2235 KB. Pre-enter got WORSE by 184 KB because the 512s travel inside
+  the bundle; the win is after enter (three 1k fetches, ~2.4 MB, replaced by ~145 KB inline). The
+  test rig cannot show that gain because software rendering dominates the post-enter wait.
+- Why inlined: the GitHub web editor cannot create binary files, so tex/*.jpg could not be
+  committed; inlining was the only way to make the 512s available without a binary upload path.
+- Loader for this build needs `var N=20` (the page grew past 18 chunks). Check N when the build
+  size changes, not just the prefix.
+- Bundle composition of b344: 2.19 MB HTML, 1.13 MB gzipped; 853 KB of it is base64-embedded
+  binary assets, the rest is three.js plus the city's generation code. That is the real pre-enter
+  weight, and extracting the assets to separate files is the next real win if parent approves.
