@@ -70,3 +70,14 @@ The 350 main view still showed the cascade as a thin, low-contrast streak in day
 - Desktop stair route reached the elevated Darshan hall; the hall showed its 14 shrine bays, the deity selector and the exit control.
 - Portrait direct entry opened Kali's niche; all six protected niches (Ganesh, Shiva, Ram, Krishna, Durga, Kali) loaded with their labels.
 - No statue, geometry, alignment or lawn change, and no visual change was made in this pass.
+
+## Dec 15, phone controls on live 351
+
+`node mobilewalk.cjs` enters the city at 390×844 with touch, taps the walk button, then pushes the on-screen joystick (`#walkJoy` / `#walkKnob`) with real touch events.
+
+- Walking mode turns on (the walk button goes active) and the joystick appears bottom-left.
+- Three joystick pushes moved the walker from (-2.8, 28.9) to (0.8, 19.0), so touch walking works on a phone-width viewport.
+- Keyboard arrows also move the walker when walk mode is on, which is what the desktop stair and street checks rely on.
+- No page errors.
+
+Note: after a workspace reset the local probe scripts were re-patched to wait for `#enterCity` to be enabled (33 `*.cjs` files) and are pending commit; `mobilewalk.cjs` is committed with this note.
