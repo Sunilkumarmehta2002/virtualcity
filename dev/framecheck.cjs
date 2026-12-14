@@ -17,9 +17,11 @@ const OUT = path.join(__dirname, 'out');
     await pg.waitForFunction(() => { const x = document.getElementById('enterCity'); return x && !x.disabled; }, { timeout: 120000 });
     await pg.click('#enterCity');
     await pg.waitForFunction(() => window.__vc?.scene, { timeout: 90000 });
-    await pg.click('[data-sky=day]');
-    await new Promise(r => setTimeout(r, 900));
-    await pg.screenshot({ path: `${OUT}/frame-${path.basename(f, '.html')}.png` });
+    for (const sky of (process.env.SKIES || 'day').split(',')) {
+      await pg.click(`[data-sky=${sky}]`);
+      await new Promise(r => setTimeout(r, 900));
+      await pg.screenshot({ path: `${OUT}/frame-${path.basename(f, '.html')}-${sky}.png` });
+    }
     console.log(path.basename(f), 'errors', JSON.stringify(errs));
     await pg.close();
   }
