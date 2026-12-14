@@ -23,3 +23,13 @@ Commit the replacement chunk before switching the root loader. Confirm the repla
 - Desktop: entered the city, used the scenic-view and stair buttons, then walked the whole stair approach with keyboard input in a separate run. The hall opened at the top. The hall's direct-entry button worked as well.
 - Portrait browser: the opening screen's direct Sky Mandir button opened Krishna's niche; Ganesh, Shiva, Ram, Krishna, Durga and Kali loaded through the gallery selector. Desktop stair run confirmed the same six. Exit returned outside. No page errors or failed requests in those runs. No statue, geometry or placement changed.
 - Repeat with `node launchwalk.cjs street desktop`, `node launchwalk.cjs stairs desktop`, `node launchwalk.cjs darshan desktop`, and `node launchwalk.cjs direct portrait` from `dev/`. A viewport simulation isn't a real phone or a cold network test; still measure cold phone entry and mobile movement.
+
+## 349: entry gate readiness (live)
+
+Live 349 keeps the 348 page and patches six exact strings into it in `index.html` at load time, so the gate cannot take a tap it has no handler for. `python3 make349loader.py` rebuilds `build/index349.html` from `loader348.html` plus the patch table in `make349.py`; it refuses to write unless the patched text equals `build/b349.html` byte for byte. The loader refuses to patch unless every string matches exactly once and the result is the tested length (2186516 UTF-16 units), otherwise it writes the plain 348 page.
+
+- Gate buttons start disabled. A line under them reads "देवनगरी लोड हो रही है… · Loading Devnagari…" and `#audioPrompt` is hidden while `#om-gate[data-entry-loading]` is set. After 20 s the line becomes "लोड होने में समय लग रहा है · Taking longer than usual" and a "फिर कोशिश करें · Try again" link appears.
+- When the module finishes binding, it clears `data-entry-loading`, hides the status and retry link, and enables the three buttons.
+- Tested with `node entrycheck.cjs early|ready candidate|broken|live city|mandir|calendar` at 390×844 and 1280×800, 1.6 Mbps, 150 ms, 4× CPU, cache off. Early tap is ignored; first ready tap enters City, Sky Mandir and Calendar. With unpkg blocked, buttons stay disabled, the retry line appears, and the retry link is hit-testable (207×40 px). Live 349: patch applied at the tested length, first ready tap entered the city, no page errors.
+- Not a speed change: in the throttled run the buttons became ready at about 12 s and the scene was visible at about 28 s. Real-phone timing is still unverified.
+- Rollback: restore `dev/loader348.html` as `index.html` (the same bytes as commit 0fafb4a's loader). No chunk files changed.
