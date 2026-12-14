@@ -61,3 +61,12 @@ The 350 main view still showed the cascade as a thin, low-contrast streak in day
 - `python3 make351.py` then `python3 make351loader.py` build `build/b351.html` and `build/index351.html` (nine patch pairs, tested length 2186519).
 - Live check after release: patch applied at that length, cold entry still enters on the first ready tap, no page errors.
 - Rollback: `dev/loader348.html` as `index.html`; 350's loader is commit 182a639.
+
+## Dec 15, launch walkthrough re-check on 351
+
+`node launchwalk.cjs street desktop`, `node launchwalk.cjs stairs desktop` and `node launchwalk.cjs direct portrait` on the live site.
+
+- Street walk: 14 houses in the same six styles at their usual positions, no page errors and no failed requests.
+- Desktop stair route reached the elevated Darshan hall; the hall showed its 14 shrine bays, the deity selector and the exit control.
+- Portrait direct entry opened Kali's niche; all six protected niches (Ganesh, Shiva, Ram, Krishna, Durga, Kali) loaded with their labels.
+- No statue, geometry, alignment or lawn change, and no visual change was made in this pass.
