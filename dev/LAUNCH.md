@@ -33,3 +33,13 @@ Live 349 keeps the 348 page and patches six exact strings into it in `index.html
 - Tested with `node entrycheck.cjs early|ready candidate|broken|live city|mandir|calendar` at 390×844 and 1280×800, 1.6 Mbps, 150 ms, 4× CPU, cache off. Early tap is ignored; first ready tap enters City, Sky Mandir and Calendar. With unpkg blocked, buttons stay disabled, the retry line appears, and the retry link is hit-testable (207×40 px). Live 349: patch applied at the tested length, first ready tap entered the city, no page errors.
 - Not a speed change: in the throttled run the buttons became ready at about 12 s and the scene was visible at about 28 s. Real-phone timing is still unverified.
 - Rollback: restore `dev/loader348.html` as `index.html` (the same bytes as commit 0fafb4a's loader). No chunk files changed.
+
+## Dec 14, main-view check (live 349)
+
+`node mainviews.cjs live day dusk` shoots the entry camera at 1280×800 and 390×844 after the gate is ready. Screenshots: `out/main-desktop-{day,dusk}.png`, `out/main-portrait-{day,dusk}.png`.
+
+- Portrait: the hill, the cascade down the rock face and the river read clearly; the stairs to the Darshan Mandir sit in the lower right; the toast names the mandir above.
+- Desktop: the city, the ring path and the central lamp read well, but the cascade is a thin, low-contrast streak in daylight and the hill top with the Darshan Mandir is cropped by the top edge of the frame. Dusk is warmer and the cascade reads better.
+- Open: raise the cascade's contrast in daylight, and check whether a slightly wider default framing should bring the hill and mandir into the first view. Both need matched before/after frames before release.
+
+Note for dev scripts: with 349 the gate buttons are disabled until their handlers exist, so a script must wait for `#enterCity` to be enabled before clicking it. `peek.cjs`, `compare.cjs`, `rivercheck.cjs`, `launchwalk.cjs`, `mainviews.cjs` and the other `*.cjs` probes now do this locally; they still need committing.
