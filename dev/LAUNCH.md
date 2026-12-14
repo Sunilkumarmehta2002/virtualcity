@@ -43,3 +43,12 @@ Live 349 keeps the 348 page and patches six exact strings into it in `index.html
 - Open: raise the cascade's contrast in daylight, and check whether a slightly wider default framing should bring the hill and mandir into the first view. Both need matched before/after frames before release.
 
 Note for dev scripts: with 349 the gate buttons are disabled until their handlers exist, so a script must wait for `#enterCity` to be enabled before clicking it. `peek.cjs`, `compare.cjs`, `rivercheck.cjs`, `launchwalk.cjs`, `mainviews.cjs` and the other `*.cjs` probes now do this locally; they still need committing.
+
+## 350: desktop entry framing (live)
+
+Main-view check on 349 showed the hill top with the Darshan Mandir cropped on desktop and the cascade faint in daylight. 350 adds one more patch pair to the same table: the desktop entry camera moves from (30, 25, 30) to (34, 30, 34), the same distance back but higher, so the hill, the cascade, the river and the stairs to the mandir all sit in the first frame. Field of view and the phone camera are unchanged.
+
+- Candidates compared on the same camera and sky at 1280×800: baseline, camera-only (`build/v1.html`), wider field of view (`v2`), both (`v3`). The field-of-view variants distorted the edges and still cropped the hill; the camera-only frame won. `node framecheck.cjs build/v1.html build/v2.html build/v3.html` reproduces them.
+- `python3 make350.py` then `python3 make350loader.py` build `build/b350.html` and `build/index350.html`; the loader refuses to patch unless all seven pairs match once and the text is the tested length (2186516).
+- Live check after release: patch applied at that length, first ready tap entered the city, no page errors; the live desktop frame matches the tested candidate and the phone view is unchanged.
+- Rollback: `dev/loader348.html` as `index.html` returns to 348; the 349 loader is commit 7a53fbe.
