@@ -52,3 +52,12 @@ Main-view check on 349 showed the hill top with the Darshan Mandir cropped on de
 - `python3 make350.py` then `python3 make350loader.py` build `build/b350.html` and `build/index350.html`; the loader refuses to patch unless all seven pairs match once and the text is the tested length (2186516).
 - Live check after release: patch applied at that length, first ready tap entered the city, no page errors; the live desktop frame matches the tested candidate and the phone view is unchanged.
 - Rollback: `dev/loader348.html` as `index.html` returns to 348; the 349 loader is commit 7a53fbe.
+
+## 351: cascade contrast in daylight (live)
+
+The 350 main view still showed the cascade as a thin, low-contrast streak in daylight. `wfprobe.cjs` listed the meshes in the "Dream hill, waterfall and river" group and found the water sheet (`MeshStandardMaterial`, colour 0xF0F5EE) plus three spray layers. 351 adds two patch pairs: the water sheet's opacity 0.8 → 0.88 and the first spray layer 0.08 → 0.12.
+
+- Matched frames at 1280×800, same camera: `out/frame-b350-day.png` vs `out/frame-b351-day.png`, and `out/frame-b350-night.png` vs `out/frame-b351-night.png`. Daylight: the ribbon down the rock reads as a continuous white fall instead of a faint streak. Night: slightly brighter, no glare and no change to the city, statues or lawn.
+- `python3 make351.py` then `python3 make351loader.py` build `build/b351.html` and `build/index351.html` (nine patch pairs, tested length 2186519).
+- Live check after release: patch applied at that length, cold entry still enters on the first ready tap, no page errors.
+- Rollback: `dev/loader348.html` as `index.html`; 350's loader is commit 182a639.
